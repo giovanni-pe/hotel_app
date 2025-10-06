@@ -1,0 +1,26 @@
+
+<?php
+// Devuelve la respuesta en formato JSON
+header('Content-Type: application/json');
+
+try {
+    // Obtener los parámetros de la solicitud
+    $search = isset($_GET['search_alls']) ? $_GET['search_alls'] : null;
+    $start_date = isset($_GET['startDate']) ? $_GET['startDate'] : null;
+    $date_end = isset($_GET['endDate']) ? $_GET['endDate'] : null;
+    $type = isset($_GET['type']) ? $_GET['type'] : null;
+    $userId = isset($_GET['userId']) ? $_GET['userId'] : null;
+
+    // Incluir el modelo de ventas
+    require_once __DIR__.'../../../models/model_sales.php';
+$sales = new Sales();
+$response = $sales->get_sales_by_filters($type,$start_date, $date_end, $search, $userId);
+    
+    // Devolver la respuesta en formato JSON
+    echo json_encode($response);
+
+} catch (Exception $e) {
+    // Manejar excepciones y devolver un mensaje de error
+    echo json_encode(['status' => false, 'msg' => 'Error: ' . $e->getMessage()]);
+}
+?>
