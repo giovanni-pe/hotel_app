@@ -5,6 +5,9 @@ namespace Infrastructure\Repository;
 
 use Infrastructure\Repository\Base\BaseRepository;
 use Domain\Entity\Sale;
+use Infrastructure\Repository\Base\RepositoryException;
+use InvalidArgumentException;
+use mysqli_result;
 use RuntimeException;
 
 class SaleRepository extends BaseRepository
@@ -173,7 +176,7 @@ class SaleRepository extends BaseRepository
         }
         return round((($salesToday - $salesYesterday) / $salesYesterday) * 100, 2);
     }
-    
+
     public function findSaleByReceptionId(int $receptionId): ?Sale
     {
         $sql = "SELECT * FROM {$this->tableName} WHERE id_reception = ?
@@ -187,26 +190,30 @@ class SaleRepository extends BaseRepository
         }
         return null;
     }
-  public function findBySeriesAndCorrelative(string $series, string $correlative): ?Sale
-{
-    $series = strtoupper(trim($series));
-    $correlativeInt = (int)preg_replace('/\D/', '', (string)$correlative);
+    public function findBySeriesAndCorrelative(string $series, string $correlative): ?Sale
+    {
+        $series = strtoupper(trim($series));
+        $digits = preg_replace('/\D+/', '', $correlative);
+        if ($digits === '') {
+            throw new InvalidArgumentException('Correlativo inválido.');
+        }
+        $correlativeNorm = str_pad($digits, 8, '0', STR_PAD_LEFT);
 
-    $sql = "SELECT * FROM {$this->tableName} WHERE series = ? AND correlative = ? LIMIT 1";
-    $stmt = $this->db->prepare($sql);
-    if (!$stmt) { throw new RuntimeException('Prepare failed: '.$this->db->error); }
+        $sql  = "SELECT * FROM {$this->tableName} WHERE series = ? AND correlative = ? LIMIT 1";
+        $stmt = $this->db->prepare($sql);
 
-    if (!$stmt->bind_param('si', $series, $correlativeInt)) {
-        throw new RuntimeException('bind_param failed: '.$stmt->error);
+        try {
+            if (!$stmt->bind_param('ss', $series, $correlativeNorm)) throw RepositoryException::bind($stmt);
+            if (!$stmt->execute())                                   throw RepositoryException::execute($stmt);
+
+            $result = $stmt->get_result();
+            if (!$result) throw RepositoryException::result($stmt);
+
+            $row = $result->fetch_assoc();
+            return $row ? $this->mapToEntity($row) : null;
+        } finally {
+            if (isset($result) && $result instanceof mysqli_result) $result->free();
+            $stmt->close();
+        }
     }
-    if (!$stmt->execute()) { throw new RuntimeException('execute failed: '.$stmt->error); }
-
-    $result = $stmt->get_result();
-    if (!$result) { throw new RuntimeException('get_result failed: '.$stmt->error); }
-
-    if ($row = $result->fetch_assoc()) return $this->mapToEntity($row);
-    return null;
-}
-
-
 }

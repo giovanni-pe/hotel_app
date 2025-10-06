@@ -2,17 +2,14 @@
 
 namespace Domain\Entity;
 
-
-
 class Sale extends BaseEntity
 {
-
-    private $id_client;
-    private $id_room;
-    private $id_user;
-    private $id_product;
-    private $id_reception;
-    private $id_service;
+    private $idClient;
+    private $idRoom;
+    private $idUser;
+    private $idProduct;
+    private $idReception;
+    private $idService;
     private $amount;
     private $quantity;
     private $description;
@@ -20,603 +17,237 @@ class Sale extends BaseEntity
     private $time;
     private $photo;
     private $isPaid;
-    private $id_serie;
-    private $id_currency;
-    private $id_payment_method;
-    private $id_operation_type;
-    private $id_typeReceipt;
+    private $idSerie;
+    private $idCurrency;
+    private $idPaymentMethod;
+    private $idOperationType;
+    private $idTypeReceipt;
     private $series;
     private $correlative;
-    private $series_correlative;
-    private $emission_date;
-    private $emission_time;
-    private $expiration_date;
+    private $seriesCorrelative;
+    private $emissionDate;
+    private $emissionTime;
+    private $expirationDate;
     private $subtotal;
-    private $total_igv;
+    private $totalIgv;
     private $totalTaxedOperations;
     private $totalExemptOperations;
     private $totalUnaffectedOperations;
-    private $free_operations;
-    private $discount_factor;
+    private $freeOperations;
+    private $discountFactor;
     private $discount;
-    private $exchange_rate;
+    private $exchangeRate;
     private $icbper;
     private $sunatStatus;
     private $sunatCode;
     private $sunatMessage;
-    private $xml_name;
-    private $xml_base64;
-    private $cdr_base64;
-    private $voucher_status;
-    private $selva_goods;
-    private $selva_services;
+    private $xmlName;
+    private $xmlBase64;
+    private $cdrBase64;
+    private $voucherStatus;
+    private $selvaGoods;
+    private $selvaServices;
     private $isSubmit;
-    private $cdr_name;
-    private $ticket_pdf_url;
+    private $cdrName;
+    private $ticketPdfUrl;
     private $denomination;
-    private $document_number;
-    private $total_paid;
-    private $change_due;
-    private $client_document_type_code;
-    private $client_address;
-    private $client_phone_number;
-    private $cashbox_id;
-
-
-    public function getCashboxId()
-    {
-        return $this->cashbox_id;
-    }
-
-    public function setCashboxId($cashbox_id)
-    {
-        $this->cashbox_id = $cashbox_id;
-    }
-
-
-    public function get_client_address()
-    {
-        return $this->client_address;
-    }
-    public function set_client_address($client_address)
-    {
-        $this->client_address = $client_address;
-    }
-    public function get_client_phone_number()
-    {
-        return $this->client_phone_number;
-    }
-    public function set_client_phone_number($client_phone_number)
-    {
-        $this->client_phone_number = $client_phone_number;
-    }
-
-    public function get_client_document_type_code()
-    {
-        return $this->client_document_type_code;
-    }
-    public function set_client_document_type_code($client_document_type_code)
-    {
-        $this->client_document_type_code = $client_document_type_code;
-    }
-    public function get_total_paid()
-    {
-        return $this->total_paid;
-    }
-    public function set_total_paid($total_paid)
-    {
-        $this->total_paid = $total_paid;
-    }
-    public function get_change_due()
-    {
-        return $this->change_due;
-    }
-    public function set_change_due($change_due)
-    {
-        $this->change_due = $change_due;
-    }
-
-    public function get_denomination()
-    {
-        return $this->denomination;
-    }
-    public function set_denomination($denomination)
-    {
-        $this->denomination = $denomination;
-    }
-    public function get_document_number()
-    {
-        return $this->document_number;
-    }
-    public function set_document_number($document_number)
-    {
-        $this->document_number = $document_number;
-    }
-    public function get_ticket_pdf_url()
-    {
-        return $this->ticket_pdf_url;
-    }
-    public function set_ticket_pdf_url($ticket_pdf_url)
-    {
-        $this->ticket_pdf_url = $ticket_pdf_url;
-    }
-    public function get_id()
-    {
-        return $this->id;
-    }
-
-    public function set_id($id)
-    {
-        $this->id = $id;
-    }
-
-    public function get_id_client()
-    {
-        return $this->id_client;
-    }
-
-    public function set_id_client($id_client)
-    {
-        $this->id_client = $id_client;
-    }
-
-    public function get_id_room()
-    {
-        return $this->id_room;
-    }
-
-    public function set_id_room($id_room)
-    {
-        $this->id_room = $id_room;
-    }
-
-    public function get_id_user()
-    {
-        return $this->id_user;
-    }
-
-    public function set_id_user($id_user)
-    {
-        $this->id_user = $id_user;
-    }
-
-    public function get_id_product()
-    {
-        return $this->id_product;
-    }
-
-    public function set_id_product($id_product)
-    {
-        $this->id_product = $id_product;
-    }
-
-    public function get_id_reception()
-    {
-        return $this->id_reception;
-    }
-
-    public function set_id_reception($id_reception)
-    {
-        $this->id_reception = $id_reception;
-    }
-
-    public function get_id_service()
-    {
-        return $this->id_service;
-    }
-
-    public function set_id_service($id_service)
-    {
-        $this->id_service = $id_service;
-    }
-
-    public function get_amount()
-    {
-        return $this->amount;
-    }
-
-    public function set_amount($amount)
-    {
-        $this->amount = $amount;
-    }
-
-    public function get_quantity()
-    {
-        return $this->quantity;
-    }
-
-    public function set_quantity($quantity)
-    {
-        $this->quantity = $quantity;
-    }
-
-    public function get_description()
-    {
-        return $this->description;
-    }
-
-    public function set_description($description)
-    {
-        $this->description = $description;
-    }
-
-    public function get_pendingP()
-    {
-        return $this->pendingP;
-    }
-
-    public function set_pendingP($pendingP)
-    {
-        $this->pendingP = $pendingP;
-    }
-
-    public function get_time()
-    {
-        return $this->time;
-    }
-
-    public function set_time($time)
-    {
-        $this->time = $time;
-    }
-
-    public function get_photo()
-    {
-        return $this->photo;
-    }
-
-    public function set_photo($photo)
-    {
-        $this->photo = $photo;
-    }
-
-    public function get_isPaid()
-    {
-        return $this->isPaid;
-    }
-
-    public function set_isPaid($isPaid)
-    {
-        $this->isPaid = $isPaid;
-    }
-
-    public function get_created_at()
-    {
-        return $this->created_at;
-    }
-
-    public function set_created_at($created_at)
-    {
-        $this->created_at = $created_at;
-    }
-
-    public function get_updated_at()
-    {
-        return $this->updated_at;
-    }
+    private $documentNumber;
+    private $totalPaid;
+    private $changeDue;
+    private $clientDocumentTypeCode;
+    private $clientAddress;
+    private $clientPhoneNumber;
+    private $cashboxId;
 
-    public function set_updated_at($updated_at)
-    {
-        $this->updated_at = $updated_at;
-    }
-
-    public function get_id_serie()
-    {
-        return $this->id_serie;
-    }
-
-    public function set_id_serie($id_serie)
-    {
-        $this->id_serie = $id_serie;
-    }
-
-    public function get_id_currency()
-    {
-        return $this->id_currency;
-    }
-
-    public function set_id_currency($id_currency)
-    {
-        $this->id_currency = $id_currency;
-    }
-
-    public function get_id_payment_method()
-    {
-        return $this->id_payment_method;
-    }
-
-    public function set_id_payment_method($id_payment_method)
-    {
-        $this->id_payment_method = $id_payment_method;
-    }
+    private $id;
+    private $createdAt;
+    private $updatedAt;
 
-    public function get_id_operation_type()
+    /* ===== Compatibilidad con antiguos get_xxx()/set_xxx() ===== */
+    public function __call($name, $arguments)
     {
-        return $this->id_operation_type;
+        if (preg_match('/^(get|set)_[a-z0-9_]+$/', $name)) {
+            $parts = explode('_', $name, 2);
+            $prefix = $parts[0]; // get|set
+            $snake  = $parts[1];
+            $camel  = str_replace(' ', '', ucwords(str_replace('_', ' ', $snake)));
+            $method = $prefix . $camel;
+            if (method_exists($this, $method)) {
+                return $this->$method(...$arguments);
+            }
+        }
+        throw new \BadMethodCallException("Método {$name} no existe");
     }
 
-    public function set_id_operation_type($id_operation_type)
-    {
-        $this->id_operation_type = $id_operation_type;
-    }
+    /* ===== Getters/Setters en camelCase ===== */
+    public function getCashboxId() { return $this->cashboxId; }
+    public function setCashboxId($v) { $this->cashboxId = $v; }
 
-    public function get_id_typeReceipt()
-    {
-        return $this->id_typeReceipt;
-    }
+    public function getClientAddress() { return $this->clientAddress; }
+    public function setClientAddress($v) { $this->clientAddress = $v; }
 
-    public function set_id_typeReceipt($id_typeReceipt)
-    {
-        $this->id_typeReceipt = $id_typeReceipt;
-    }
+    public function getClientPhoneNumber() { return $this->clientPhoneNumber; }
+    public function setClientPhoneNumber($v) { $this->clientPhoneNumber = $v; }
 
-    public function get_series()
-    {
-        return $this->series;
-    }
+    public function getClientDocumentTypeCode() { return $this->clientDocumentTypeCode; }
+    public function setClientDocumentTypeCode($v) { $this->clientDocumentTypeCode = $v; }
 
-    public function set_series($series)
-    {
-        $this->series = $series;
-    }
+    public function getTotalPaid() { return $this->totalPaid; }
+    public function setTotalPaid($v) { $this->totalPaid = $v; }
 
-    public function get_correlative()
-    {
-        return $this->correlative;
-    }
+    public function getChangeDue() { return $this->changeDue; }
+    public function setChangeDue($v) { $this->changeDue = $v; }
 
-    public function set_correlative($correlative)
-    {
-        $this->correlative = $correlative;
-    }
+    public function getDenomination() { return $this->denomination; }
+    public function setDenomination($v) { $this->denomination = $v; }
 
-    public function get_series_correlative()
-    {
-        return $this->series_correlative;
-    }
+    public function getDocumentNumber() { return $this->documentNumber; }
+    public function setDocumentNumber($v) { $this->documentNumber = $v; }
 
-    public function set_series_correlative($series_correlative)
-    {
-        $this->series_correlative = $series_correlative;
-    }
+    public function getTicketPdfUrl() { return $this->ticketPdfUrl; }
+    public function setTicketPdfUrl($v) { $this->ticketPdfUrl = $v; }
 
-    public function get_emission_date()
-    {
-        return $this->emission_date;
-    }
+    public function getId() { return $this->id; }
+    public function setId($v) { $this->id = $v; }
 
-    public function set_emission_date($emission_date)
-    {
-        $this->emission_date = $emission_date;
-    }
+    public function getIdClient() { return $this->idClient; }
+    public function setIdClient($v) { $this->idClient = $v; }
 
-    public function get_emission_time()
-    {
-        return $this->emission_time;
-    }
+    public function getIdRoom() { return $this->idRoom; }
+    public function setIdRoom($v) { $this->idRoom = $v; }
 
-    public function set_emission_time($emission_time)
-    {
-        $this->emission_time = $emission_time;
-    }
+    public function getIdUser() { return $this->idUser; }
+    public function setIdUser($v) { $this->idUser = $v; }
 
-    public function get_expiration_date()
-    {
-        return $this->expiration_date;
-    }
+    public function getIdProduct() { return $this->idProduct; }
+    public function setIdProduct($v) { $this->idProduct = $v; }
 
-    public function set_expiration_date($expiration_date)
-    {
-        $this->expiration_date = $expiration_date;
-    }
+    public function getIdReception() { return $this->idReception; }
+    public function setIdReception($v) { $this->idReception = $v; }
 
-    public function get_subtotal()
-    {
-        return $this->subtotal;
-    }
+    public function getIdService() { return $this->idService; }
+    public function setIdService($v) { $this->idService = $v; }
 
-    public function set_subtotal($subtotal)
-    {
-        $this->subtotal = $subtotal;
-    }
+    public function getAmount() { return $this->amount; }
+    public function setAmount($v) { $this->amount = $v; }
 
-    public function get_total_igv()
-    {
-        return $this->total_igv;
-    }
+    public function getQuantity() { return $this->quantity; }
+    public function setQuantity($v) { $this->quantity = $v; }
 
-    public function set_total_igv($total_igv)
-    {
-        $this->total_igv = $total_igv;
-    }
+    public function getDescription() { return $this->description; }
+    public function setDescription($v) { $this->description = $v; }
 
-    public function get_totalTaxedOperations()
-    {
-        return $this->totalTaxedOperations;
-    }
+    public function getPendingP() { return $this->pendingP; }
+    public function setPendingP($v) { $this->pendingP = $v; }
 
-    public function set_totalTaxedOperations($totalTaxedOperations)
-    {
-        $this->totalTaxedOperations = $totalTaxedOperations;
-    }
+    public function getTime() { return $this->time; }
+    public function setTime($v) { $this->time = $v; }
 
-    public function get_totalExemptOperations()
-    {
-        return $this->totalExemptOperations;
-    }
+    public function getPhoto() { return $this->photo; }
+    public function setPhoto($v) { $this->photo = $v; }
 
-    public function set_totalExemptOperations($totalExemptOperations)
-    {
-        $this->totalExemptOperations = $totalExemptOperations;
-    }
+    public function getIsPaid() { return $this->isPaid; }
+    public function setIsPaid($v) { $this->isPaid = $v; }
 
-    public function get_totalUnaffectedOperations()
-    {
-        return $this->totalUnaffectedOperations;
-    }
+    public function getCreatedAt() { return $this->createdAt; }
+    public function setCreatedAt($v) { $this->createdAt = $v; }
 
-    public function set_totalUnaffectedOperations($totalUnaffectedOperations)
-    {
-        $this->totalUnaffectedOperations = $totalUnaffectedOperations;
-    }
+    public function getUpdatedAt() { return $this->updatedAt; }
+    public function setUpdatedAt($v) { $this->updatedAt = $v; }
 
-    public function get_free_operations()
-    {
-        return $this->free_operations;
-    }
+    public function getIdSerie() { return $this->idSerie; }
+    public function setIdSerie($v) { $this->idSerie = $v; }
 
-    public function set_free_operations($free_operations)
-    {
-        $this->free_operations = $free_operations;
-    }
+    public function getIdCurrency() { return $this->idCurrency; }
+    public function setIdCurrency($v) { $this->idCurrency = $v; }
 
-    public function get_discount_factor()
-    {
-        return $this->discount_factor;
-    }
+    public function getIdPaymentMethod() { return $this->idPaymentMethod; }
+    public function setIdPaymentMethod($v) { $this->idPaymentMethod = $v; }
 
-    public function set_discount_factor($discount_factor)
-    {
-        $this->discount_factor = $discount_factor;
-    }
+    public function getIdOperationType() { return $this->idOperationType; }
+    public function setIdOperationType($v) { $this->idOperationType = $v; }
 
-    public function get_discount()
-    {
-        return $this->discount;
-    }
+    public function getIdTypeReceipt() { return $this->idTypeReceipt; }
+    public function setIdTypeReceipt($v) { $this->idTypeReceipt = $v; }
 
-    public function set_discount($discount)
-    {
-        $this->discount = $discount;
-    }
+    public function getSeries() { return $this->series; }
+    public function setSeries($v) { $this->series = $v; }
 
-    public function get_exchange_rate()
-    {
-        return $this->exchange_rate;
-    }
+    public function getCorrelative() { return $this->correlative; }
+    public function setCorrelative($v) { $this->correlative = $v; }
 
-    public function set_exchange_rate($exchange_rate)
-    {
-        $this->exchange_rate = $exchange_rate;
-    }
+    public function getSeriesCorrelative() { return $this->seriesCorrelative; }
+    public function setSeriesCorrelative($v) { $this->seriesCorrelative = $v; }
 
-    public function get_icbper()
-    {
-        return $this->icbper;
-    }
+    public function getEmissionDate() { return $this->emissionDate; }
+    public function setEmissionDate($v) { $this->emissionDate = $v; }
 
-    public function set_icbper($icbper)
-    {
-        $this->icbper = $icbper;
-    }
+    public function getEmissionTime() { return $this->emissionTime; }
+    public function setEmissionTime($v) { $this->emissionTime = $v; }
 
-    public function get_sunatStatus()
-    {
-        return $this->sunatStatus;
-    }
+    public function getExpirationDate() { return $this->expirationDate; }
+    public function setExpirationDate($v) { $this->expirationDate = $v; }
 
-    public function set_sunatStatus($sunatStatus)
-    {
-        $this->sunatStatus = $sunatStatus;
-    }
+    public function getSubtotal() { return $this->subtotal; }
+    public function setSubtotal($v) { $this->subtotal = $v; }
 
-    public function get_sunatCode()
-    {
-        return $this->sunatCode;
-    }
+    public function getTotalIgv() { return $this->totalIgv; }
+    public function setTotalIgv($v) { $this->totalIgv = $v; }
 
-    public function set_sunatCode($sunatCode)
-    {
-        $this->sunatCode = $sunatCode;
-    }
+    public function getTotalTaxedOperations() { return $this->totalTaxedOperations; }
+    public function setTotalTaxedOperations($v) { $this->totalTaxedOperations = $v; }
 
-    public function get_sunatMessage()
-    {
-        return $this->sunatMessage;
-    }
+    public function getTotalExemptOperations() { return $this->totalExemptOperations; }
+    public function setTotalExemptOperations($v) { $this->totalExemptOperations = $v; }
 
-    public function set_sunatMessage($sunatMessage)
-    {
-        $this->sunatMessage = $sunatMessage;
-    }
+    public function getTotalUnaffectedOperations() { return $this->totalUnaffectedOperations; }
+    public function setTotalUnaffectedOperations($v) { $this->totalUnaffectedOperations = $v; }
 
-    public function get_xml_name()
-    {
-        return $this->xml_name;
-    }
+    public function getFreeOperations() { return $this->freeOperations; }
+    public function setFreeOperations($v) { $this->freeOperations = $v; }
 
-    public function set_xml_name($xml_name)
-    {
-        $this->xml_name = $xml_name;
-    }
+    public function getDiscountFactor() { return $this->discountFactor; }
+    public function setDiscountFactor($v) { $this->discountFactor = $v; }
 
-    public function get_xml_base64()
-    {
-        return $this->xml_base64;
-    }
+    public function getDiscount() { return $this->discount; }
+    public function setDiscount($v) { $this->discount = $v; }
 
-    public function set_xml_base64($xml_base64)
-    {
-        $this->xml_base64 = $xml_base64;
-    }
+    public function getExchangeRate() { return $this->exchangeRate; }
+    public function setExchangeRate($v) { $this->exchangeRate = $v; }
 
-    public function get_cdr_base64()
-    {
-        return $this->cdr_base64;
-    }
+    public function getIcbper() { return $this->icbper; }
+    public function setIcbper($v) { $this->icbper = $v; }
 
-    public function set_cdr_base64($cdr_base64)
-    {
-        $this->cdr_base64 = $cdr_base64;
-    }
+    public function getSunatStatus() { return $this->sunatStatus; }
+    public function setSunatStatus($v) { $this->sunatStatus = $v; }
 
-    public function get_voucher_status()
-    {
-        return $this->voucher_status;
-    }
+    public function getSunatCode() { return $this->sunatCode; }
+    public function setSunatCode($v) { $this->sunatCode = $v; }
 
-    public function set_voucher_status($voucher_status)
-    {
-        $this->voucher_status = $voucher_status;
-    }
+    public function getSunatMessage() { return $this->sunatMessage; }
+    public function setSunatMessage($v) { $this->sunatMessage = $v; }
 
-    public function get_selva_goods()
-    {
-        return $this->selva_goods;
-    }
+    public function getXmlName() { return $this->xmlName; }
+    public function setXmlName($v) { $this->xmlName = $v; }
 
-    public function set_selva_goods($selva_goods)
-    {
-        $this->selva_goods = $selva_goods;
-    }
+    public function getXmlBase64() { return $this->xmlBase64; }
+    public function setXmlBase64($v) { $this->xmlBase64 = $v; }
 
-    public function get_selva_services()
-    {
-        return $this->selva_services;
-    }
+    public function getCdrBase64() { return $this->cdrBase64; }
+    public function setCdrBase64($v) { $this->cdrBase64 = $v; }
 
-    public function set_selva_services($selva_services)
-    {
-        $this->selva_services = $selva_services;
-    }
+    public function getVoucherStatus() { return $this->voucherStatus; }
+    public function setVoucherStatus($v) { $this->voucherStatus = $v; }
 
-    public function get_isSubmit()
-    {
-        return $this->isSubmit;
-    }
+    public function getSelvaGoods() { return $this->selvaGoods; }
+    public function setSelvaGoods($v) { $this->selvaGoods = $v; }
 
-    public function set_isSubmit($isSubmit)
-    {
-        $this->isSubmit = $isSubmit;
-    }
+    public function getSelvaServices() { return $this->selvaServices; }
+    public function setSelvaServices($v) { $this->selvaServices = $v; }
 
-    public function get_cdr_name()
-    {
-        return $this->cdr_name;
-    }
+    public function getIsSubmit() { return $this->isSubmit; }
+    public function setIsSubmit($v) { $this->isSubmit = $v; }
 
-    public function set_cdr_name($cdr_name)
-    {
-        $this->cdr_name = $cdr_name;
-    }
+    public function getCdrName() { return $this->cdrName; }
+    public function setCdrName($v) { $this->cdrName = $v; }
 }

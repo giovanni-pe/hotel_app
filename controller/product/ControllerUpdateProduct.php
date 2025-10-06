@@ -1,122 +1,139 @@
 <?php
+declare(strict_types=1);
+
 session_start();
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-  if (isset($_SESSION['username'])) {
-    setcookie("activo", 1, time() + 3600);
+header('Content-Type: application/json');
 
-
-    $id = htmlspecialchars($_POST['id'], ENT_QUOTES, 'UTF-8');
-    $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
-    $code = htmlspecialchars($_POST['code'], ENT_QUOTES, 'UTF-8');
-    $barcode = htmlspecialchars($_POST['barcode'], ENT_QUOTES, 'UTF-8');
-    $price = htmlspecialchars($_POST['price'], ENT_QUOTES, 'UTF-8');
-    $description = htmlspecialchars($_POST['description'], ENT_QUOTES, 'UTF-8');
-    $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
-    $status = htmlspecialchars($_POST['status'], ENT_QUOTES, 'UTF-8');
-    $id_product_type = htmlspecialchars($_POST['id_product_type'], ENT_QUOTES, 'UTF-8');
-    //$photo = htmlspecialchars($_POST['photo'],ENT_QUOTES,'UTF-8');
-
-    $id_product_class = htmlspecialchars($_POST['id_product_class'], ENT_QUOTES, 'UTF-8');
-    $categoryId =null; //htmlspecialchars($_POST['categoryId'], ENT_QUOTES, 'UTF-8');
-    $unidad = htmlspecialchars($_POST['unidad'], ENT_QUOTES, 'UTF-8');
-    $warehouseId = htmlspecialchars($_POST['warehouseId'], ENT_QUOTES, 'UTF-8');
-    $typeAffectationId = htmlspecialchars($_POST['typeAffectationId'], ENT_QUOTES, 'UTF-8');
-
-    if (empty($id_product_class)) throw new Exception("Error: La clase del producto es requerida.");
-    //if (empty($categoryId)) throw new Exception("Error: La categoría es requerida.");
-    if (empty($unidad)) throw new Exception("Error: La unidad es requerida.");
-
-    if (empty($warehouseId)) throw new Exception("Error: El ID del almacén es requerido.");
-    if (empty($typeAffectationId)) throw new Exception("Error: El ID de afectación es requerido.");
-
-    $isDeletePhoto = filter_var($_POST['isDeletePhoto'], FILTER_VALIDATE_BOOLEAN);
-    try {
-
-      if (empty($name)) throw new Exception("Error Nombre del producto es requerrido.", 1);
-      if (empty($code)) throw new Exception("Error código del producto es requerrido.", 1);
-      if (empty($barcode)) throw new Exception("Error codigo barra del producto es requerrido.", 1);
-      if (empty($price)) throw new Exception("Error precio del producto es requerrido.", 1);
-      if (empty($stock)) throw new Exception("Error stok del producto es requerrido.", 1);
-
-  
-
-      require_once __DIR__ . '../../base/Controller_data.php';
-      if (trim($code) !== clean_input_characters($code)) {
-        $response = array('status' => false, 'auth' => false, 'msg' => 'Bad Request', 'data' => '');
-        echo json_encode($response);
-        return;
-      }
-
-      require_once __DIR__ . '../../../models/model_product.php';
-      $product = new Product();
-      //verificamos foto eliminado
-      $photoCurrent =   $product->photoCurrentProduct($id);
-      if ($isDeletePhoto === true) {
-        if ($photoCurrent && file_exists($photoCurrent)) unlink($photoCurrent);
-        $photoCurrent = '';
-      }
-
-      //manegar archivo
-      if (isset($_FILES["photo"]["name"]) && $_FILES["photo"]["error"] == UPLOAD_ERR_OK) {
-       
-       // $_fileName = uniqid() . '.png';
-
-       if (isset($_FILES["photo"]["name"]) && $_FILES["photo"]["error"] == UPLOAD_ERR_OK) {
-
-        // Verificar si el archivo es una imagen válida
-        $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif']; // Tipos permitidos
-        $fileMimeType = mime_content_type($_FILES["photo"]["tmp_name"]);
-        
-        if (in_array($fileMimeType, $allowedMimeTypes)) {
-            
-            // Generar un nombre único para el archivo
-            $_fileName = uniqid() . '.png';
-            
-            // Definir la ruta de destino, por ejemplo: 'products'
-            $uploadDirectory =  "../../images/products/"; 
-            
-            
-            $ullPhat = $uploadDirectory . $_fileName;
-            
-            // Intentar mover el archivo cargado al directorio de destino
-            if (move_uploaded_file($_FILES["photo"]["tmp_name"], $ullPhat)) {
-                $fullPath = $ullPhat;  // Asignar la ruta de la foto cargada
-            } else {
-                // Error al mover el archivo
-                $fullPath = '';
-               
-            }
-            
-        } else {
-            // El archivo no es una imagen válida
-            $fullPath = '';
-           
-        }
-    
-    } else {
-      
-        $fullPath = '';
-       
-    }
-       
-      }
-
-      $photo = (isset($fullPath) && $fullPath) ? $fullPath : $photoCurrent;
-
-      $response = $product->updateProduct($id, $name, $code, $barcode, $price, $description, $stock, $status, $id_product_type, $photo,$id_product_class, $unidad,$warehouseId, $typeAffectationId);
-      echo json_encode($response);
-    } catch (Exception $e) {
-      // Manejar la excepción
-      $response = array('status' => false, 'auth' => false, 'msg' => 'Excepción: ' . $e->getMessage(), 'data' => '');
-      echo json_encode($response);
-    }
-  } else {
-    $response = array('status' => false, 'auth' => false, 'msg' => 'No Autorizado', 'data' => '');
-    echo json_encode($response);
-    return;
-  }
-} else {
-  $response = array('status' => false, 'auth' => false, 'msg' => 'SOLO SE PUEDE POST.', 'data' => '', 'tipo' => 'alert-danger');
-  echo json_encode($response);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    echo json_encode(['status' => false, 'auth' => false, 'msg' => 'SOLO SE PUEDE POST.', 'data' => '', 'tipo' => 'alert-danger']);
+    exit;
 }
-//listo
+if (empty($_SESSION['username'])) {
+    echo json_encode(['status' => false, 'auth' => false, 'msg' => 'No Autorizado', 'data' => '']);
+    exit;
+}
+
+/* ============ Helpers ============ */
+function ok(array $p): void { echo json_encode($p, JSON_UNESCAPED_UNICODE); }
+function fail(string $m, int $code = 400): void {
+    http_response_code($code);
+    echo json_encode(['status' => false, 'auth' => false, 'msg' => $m, 'data' => ''], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+function requireFields(array $d, array $fields): void {
+    foreach ($fields as $k => $label) {
+        $key = is_string($k) ? $k : $label;
+        if (!isset($d[$key]) || $d[$key] === '') fail("Error: {$label} es requerido.");
+    }
+}
+function normalize(array $p): array {
+    return [
+        'id'                => isset($p['id']) ? trim((string)$p['id']) : '',
+        'name'              => trim((string)($p['name'] ?? '')),
+        'code'              => trim((string)($p['code'] ?? '')),
+        'barcode'           => trim((string)($p['barcode'] ?? '')),
+        'price'             => (float)($p['price'] ?? 0),
+        'description'       => trim((string)($p['description'] ?? '')),
+        'stock'             => (int)($p['stock'] ?? 0),
+        'status'            => trim((string)($p['status'] ?? '')),
+        'id_product_type'   => trim((string)($p['id_product_type'] ?? '')),
+        'id_product_class'  => trim((string)($p['id_product_class'] ?? '')),
+        'categoryId'        => null, // reservado
+        'unidad'            => trim((string)($p['unidad'] ?? '')),
+        'warehouseId'       => trim((string)($p['warehouseId'] ?? '')),
+        'typeAffectationId' => trim((string)($p['typeAffectationId'] ?? '')),
+        'isDeletePhoto'     => filter_var(($p['isDeletePhoto'] ?? false), FILTER_VALIDATE_BOOLEAN),
+    ];
+}
+function ensureUploadDir(string $path): void {
+    if (!is_dir($path) && !mkdir($path, 0775, true) && !is_dir($path)) {
+        fail('No se pudo crear el directorio de imágenes.');
+    }
+}
+function extFromMime(string $mime): ?string {
+    return ['image/jpeg'=>'jpg','image/png'=>'png','image/gif'=>'gif'][$mime] ?? null;
+}
+
+/* ============ Cookie segura ============ */
+setcookie('activo', '1', [
+    'expires'  => time() + 3600,
+    'path'     => '/',
+    'secure'   => isset($_SERVER['HTTPS']),
+    'httponly' => true,
+    'samesite' => 'Lax',
+]);
+
+/* ============ Validación de entrada ============ */
+$POST = $_POST; // no usamos htmlspecialchars: escapado es en salida, aquí validamos/casteamos
+requireFields($POST, [
+    'id_product_class'  => 'La clase del producto',
+    'unidad'            => 'La unidad',
+    'warehouseId'       => 'El ID del almacén',
+    'typeAffectationId' => 'El ID de afectación',
+    'name'              => 'Nombre del producto',
+    'code'              => 'Código del producto',
+    'barcode'           => 'Código de barras',
+    'price'             => 'Precio',
+    'stock'             => 'Stock',
+]);
+
+require_once __DIR__ . '/../../base/Controller_data.php';
+if (trim((string)$POST['code']) !== clean_input_characters((string)$POST['code'])) {
+    fail('Bad Request');
+}
+
+$in = normalize($POST);
+
+require_once __DIR__ . '/../../../models/model_product.php';
+$product = new Product();
+
+/* ============ Foto actual / eliminación ============ */
+$photoCurrent = $product->photoCurrentProduct($in['id']);
+if ($in['isDeletePhoto'] === true) {
+    if ($photoCurrent && file_exists($photoCurrent)) @unlink($photoCurrent);
+    $photoCurrent = '';
+}
+
+/* ============ Manejo de upload (opcional) ============ */
+$photoPath = '';
+if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
+    $mime = mime_content_type($_FILES['photo']['tmp_name']);
+    $ext  = $mime ? extFromMime($mime) : null;
+    if (!$ext) {
+        // no cortamos el flujo: simplemente no guardamos foto
+        $photoPath = '';
+    } else {
+        $uploadDirFs = __DIR__ . '/../../images/products/';
+        $uploadDirRel = '../../images/products/'; // mantiene compatibilidad con tu app
+        ensureUploadDir($uploadDirFs);
+        $fileName = bin2hex(random_bytes(8)) . '.' . $ext;
+        $dstFs    = $uploadDirFs . $fileName;
+        $dstRel   = $uploadDirRel . $fileName;
+
+        if (move_uploaded_file($_FILES['photo']['tmp_name'], $dstFs)) {
+            $photoPath = $dstRel;
+        }
+    }
+}
+
+$photo = $photoPath !== '' ? $photoPath : ($photoCurrent ?: '');
+
+/* ============ Persistencia ============ */
+$response = $product->updateProduct(
+    $in['id'],
+    $in['name'],
+    $in['code'],
+    $in['barcode'],
+    (string)$in['price'],
+    $in['description'],
+    (string)$in['stock'],
+    $in['status'],
+    $in['id_product_type'],
+    $photo,
+    $in['id_product_class'],
+    $in['unidad'],
+    $in['warehouseId'],
+    $in['typeAffectationId']
+);
+
+ok($response);

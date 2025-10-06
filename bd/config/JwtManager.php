@@ -5,7 +5,7 @@ use \Firebase\JWT\ExpiredException;
 use Firebase\JWT\SignatureInvalidException;
 use Firebase\JWT\BeforeValidException;
 use Firebase\JWT\Key;
-
+<?php
 class JwtManager {
     private $key;
     private $algorithm;
@@ -20,7 +20,7 @@ class JwtManager {
         $this->expirationTime = $expirationTime;
     }
 
-    // Método para generar un token
+
     public function generateToken($userId) {
         $time = time();
         $payload = [
@@ -30,8 +30,7 @@ class JwtManager {
         ];
         return JWT::encode($payload, $this->key, 'HS256');
     }
-    
-    // Validar token
+
     public function validateToken($token) {
         try {
             $decoded = JWT::decode($token, new Key($this->key, 'HS256'));
@@ -47,13 +46,11 @@ class JwtManager {
         }
     }
  
-
-    // Método para decodificar un token (sin validar)
     public function decodeToken($token) {
         try {
             return (array) JWT::decode($token, $this->key);
         } catch (Exception $e) {
-            return null; // Retorna null si el token es inválido
+            return null; 
         }
     }
 }
